@@ -11,7 +11,11 @@
 	<groupId>net.mhyndi</groupId>
 	<artifactId>ebank-ms-app</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
+	<packaging>pom</packaging>
 	<name>ebank-ms-app</name>
+	<modules>
+		<module>customer-service</module>
+	</modules>
 	<description/>
 	<url/>
 	<licenses>
