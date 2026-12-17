@@ -15,6 +15,7 @@
 	<name>ebank-ms-app</name>
 	<modules>
 		<module>customer-service</module>
+		<module>ebank-service</module>
 	</modules>
 	<description/>
 	<url/>
