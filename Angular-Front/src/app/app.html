@@ -1,0 +1,67 @@
+<nav class="navbar navbar-expand-lg ebank-navbar sticky-top">
+  <div class="container">
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
+      <span class="brand-badge d-inline-flex align-items-center justify-content-center">
+        <i class="bi bi-bank2"></i>
+      </span>
+      <span class="brand-text">E-Bank <span class="brand-accent">AI</span></span>
+    </a>
+
+    <!-- Mobile hamburger toggle -->
+    <button
+      class="navbar-toggler border-0 shadow-none"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#ebankNavbar"
+      aria-controls="ebankNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navigation links -->
+    <div class="collapse navbar-collapse" id="ebankNavbar">
+      <ul class="navbar-nav mx-auto gap-1 my-2 my-lg-0">
+        <li class="nav-item">
+          <a
+            class="nav-link ebank-link"
+            routerLink="/customers"
+            routerLinkActive="active"
+          >
+            <i class="bi bi-people me-1"></i>
+            Customers
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link ebank-link"
+            routerLink="/accounts"
+            routerLinkActive="active"
+          >
+            <i class="bi bi-credit-card-2-front me-1"></i>
+            Accounts
+          </a>
+        </li>
+      </ul>
+
+      <!-- Right-side AI Assistant button -->
+      <div class="d-flex align-items-center">
+        <a
+          class="btn ebank-ai-btn d-inline-flex align-items-center gap-2"
+          routerLink="/chat"
+          routerLinkActive="active"
+        >
+          <span class="ai-dot"></span>
+          <i class="bi bi-robot"></i>
+          <span>AI Assistant</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <router-outlet />
+</main>
