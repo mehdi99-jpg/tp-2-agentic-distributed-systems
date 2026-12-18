@@ -2,6 +2,7 @@ package net.mhyndi.customerservice.service;
 
 import net.mhyndi.customerservice.entities.Customer;
 import net.mhyndi.customerservice.repository.CustomerRepository;
+import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,15 +15,18 @@ public class CustomerService {
         this.customerRepository = customerRepository;
     }
 
+    @McpTool(description = "Get all customers")
     public List<Customer> getAllCustomers() {
         return customerRepository.findAll();
     }
 
+    @McpTool(description = "Find a customer by id")
     public Customer findCustomerById(Long id) {
         return customerRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Customer Not found"));
     }
 
+    @McpTool(description = "Save a new customer")
     public Customer saveCustomer(Customer customer) {
         return customerRepository.save(customer);
     }
