@@ -2,6 +2,7 @@ package net.mhyndi.ebankservice.services;
 
 import net.mhyndi.ebankservice.entities.BankAccount;
 import net.mhyndi.ebankservice.feign.CustomerRestClient;
+import net.mhyndi.ebankservice.model.Customer;
 import net.mhyndi.ebankservice.repository.BankAccountRepository;
 import org.springframework.stereotype.Service;
 
@@ -31,8 +32,17 @@ public class EbankService {
     }
 
     public BankAccount save(BankAccount bankAccount) {
-        bankAccount.setId(UUID.randomUUID().toString());
-        bankAccount.setCreatedAt(new Date());
-        return accountRepository.save(bankAccount);
+        try {
+            Customer customer = customerRestClient.getCustomerById(bankAccount.getCustomerId());
+            if (customer == null) {
+                throw new RuntimeException("Customer not found: " + bankAccount.getCustomerId());
+            }
+            bankAccount.setId(UUID.randomUUID().toString());
+            bankAccount.setCreatedAt(new Date());
+            bankAccount.setCustomer(customer);
+            return accountRepository.save(bankAccount);
+        } catch (Exception e) {
+            throw new RuntimeException("Unable to save bank account: " + e.getMessage());
+        }
     }
 }
