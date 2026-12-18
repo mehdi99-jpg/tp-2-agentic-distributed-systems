@@ -17,6 +17,7 @@ public class DiscordBot {
     private void perform(MessageReceivedEvent event) {
         if (event.getAuthor().isBot()) return;
         String query = event.getMessage().getContentRaw();
+        if (query == null || query.isBlank()) return;
         String response = ebankAIAgent.chat(query, event.getChannel().getId());
         event.getChannel().sendMessage(response).queue();
     }
