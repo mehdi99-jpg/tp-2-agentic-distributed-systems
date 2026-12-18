@@ -1,6 +1,7 @@
 package net.mhyndi.ebankbot.agents;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.session.SessionService;
 import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.ai.tool.ToolCallbackProvider;
@@ -39,6 +40,17 @@ public class EbankAIAgent {
 
     public String chat(String query, String sessionId) {
         return chatClient.prompt(query)
+                .advisors(SessionAdvisors.session(sessionId))
+                .call()
+                .content();
+    }
+
+    public String chat(Prompt prompt) {
+        return chat(prompt, "default");
+    }
+
+    public String chat(Prompt prompt, String sessionId) {
+        return chatClient.prompt(prompt)
                 .advisors(SessionAdvisors.session(sessionId))
                 .call()
                 .content();
