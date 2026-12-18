@@ -7,9 +7,14 @@ spring:
   cloud:
     discovery:
       enabled: true
-#    gateway:
-#      server:
-#        webflux:
+    gateway:
+      server:
+        webflux:
+          httpclient:
+            connect-timeout: 10000
+            response-timeout: 120s
+            pool:
+              max-idle-time: 15s
 #          routes:
 #            - id: r1
 #              uri: lb://CUSTOMER-SERVICE
