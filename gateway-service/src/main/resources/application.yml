@@ -7,15 +7,15 @@ spring:
   cloud:
     discovery:
       enabled: true
-    gateway:
-      server:
-        webflux:
-          routes:
-            - id: r1
-              uri: lb://CUSTOMER-SERVICE
-              predicates:
-                - Path=/api/customers/**
-            - id: r2
-              uri: lb://EBANK-SERVICE
-              predicates:
-                - Path=/api/accounts/**
+#    gateway:
+#      server:
+#        webflux:
+#          routes:
+#            - id: r1
+#              uri: lb://CUSTOMER-SERVICE
+#              predicates:
+#                - Path=/api/customers/**
+#            - id: r2
+#              uri: lb://EBANK-SERVICE
+#              predicates:
+#                - Path=/api/accounts/**
