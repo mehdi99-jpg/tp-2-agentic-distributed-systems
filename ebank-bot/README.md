@@ -10,7 +10,7 @@
 
 `ebank-bot` is the **Agentic AI Microservice** of the E-Bank platform. Built on **Spring AI `2.1.1`**, it pairs a local multimodal **Ollama (`qwen3.5:9b`)** model with **MCP (Model Context Protocol) Streamable HTTP Clients** connected to `customer-service` and `ebank-service`, per-session conversation memory via the **Spring AI 2.1 Session API**, strict off-topic guardrails, and three user-facing channels:
 
-- **HTTP REST / Swagger UI** (`GET /chat`, also routable via `gateway-service` at `/EBANK-BOT/chat`)
+- **HTTP REST / Swagger UI / Angular Portal** (`GET /chat` and reactive streaming `GET /chatStream`, also routable via `gateway-service` at `/EBANK-BOT/chat` and `/EBANK-BOT/chatStream`)
 - **Discord Bot** (`EbankBot` via JDA / `spring-boot-starter-discord`)
 - **Telegram Bot** (`@mhyndi_ebank_bot` via `telegrambots` `10.4.0`, supporting **both text and multimodal image/vision** prompts)
 
@@ -21,7 +21,7 @@
 ```mermaid
 flowchart LR
     subgraph Channels["Input Channels"]
-        REST["EbankChatbotController\nGET /chat (REST / Swagger / Gateway)"]
+        REST["EbankChatbotController\nGET /chat & /chatStream (Flux)"]
         DISC["DiscordBot\n(@DiscordController / JDA)"]
         TELE["TelegramBot\n(Long Polling — Text + Photos)"]
     end
@@ -49,8 +49,8 @@ flowchart LR
 
 ### How Everything Works Together
 1. **Clean Separation of Concerns:**
-   - `agents/EbankAIAgent.java` encapsulates the `ChatClient`, system prompt & off-topic guardrail, `SessionAdvisors`, and `.defaultTools(tools)`. It exposes overloaded `chat(String)` / `chat(String, String)` and multimodal `chat(Prompt)` / `chat(Prompt, String)` methods.
-   - `controllers/EbankChatbotController.java` exposes `GET /chat` (`text/plain`, parameters `query` and `sessionId`).
+   - `agents/EbankAIAgent.java` encapsulates the `ChatClient`, system prompt & off-topic guardrail, `SessionAdvisors`, and `.defaultTools(tools)`. It exposes overloaded blocking `chat(...)` and reactive streaming `chatStream(...)` (`Flux<String>`) methods.
+   - `controllers/EbankChatbotController.java` exposes `GET /chat` (`String`) and `GET /chatStream` (`Flux<String>`, `text/plain`, parameters `query` and `sessionId`).
    - `discord/DiscordBot.java` listens to Discord `MessageReceivedEvent` (with `MESSAGE_CONTENT` intent enabled), ignores bot/blank messages, and scopes memory by Discord channel ID.
    - `telegram/TelegramBot.java` uses `TelegramBotsLongPollingApplication` + `OkHttpTelegramClient`, supports both text messages and photos (`PhotoSize` → `GetFile` → `UrlResource` → Spring AI `Media`), sends a typing indicator, and scopes memory by `"telegram-" + chatId`.
 2. **Modern Spring AI 2.1 APIs:**
