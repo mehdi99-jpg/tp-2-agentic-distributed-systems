@@ -104,3 +104,20 @@
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
 }
+
+.error-card {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+}
+
+.error-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #fee2e2;
+  color: #dc2626;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}

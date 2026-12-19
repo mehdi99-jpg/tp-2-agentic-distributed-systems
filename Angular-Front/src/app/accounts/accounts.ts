@@ -1,6 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { AsyncPipe, CurrencyPipe, DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { catchError, map, Observable, of } from 'rxjs';
+import { Account, AccountListState, RequestStatus } from '../model/account.model';
 
 @Component({
   selector: 'app-accounts',
@@ -10,5 +12,20 @@ import { HttpClient } from '@angular/common/http';
 })
 export class Accounts {
   private http = inject(HttpClient);
-  accounts$ = this.http.get<any[]>('http://localhost:9999/EBANK-SERVICE/api/accounts');
+  protected readonly RequestStatus = RequestStatus;
+
+  accounts$: Observable<AccountListState> = this.http
+    .get<Account[]>('http://localhost:9999/EBANK-SERVICE/api/accounts')
+    .pipe(
+      map((accounts): AccountListState => ({
+        status: RequestStatus.SUCCESS,
+        accounts,
+      })),
+      catchError((err) =>
+        of<AccountListState>({
+          status: RequestStatus.ERROR,
+          errorMessage: err?.message || 'Failed to load bank accounts from E-Bank Gateway.',
+        }),
+      ),
+    );
 }
