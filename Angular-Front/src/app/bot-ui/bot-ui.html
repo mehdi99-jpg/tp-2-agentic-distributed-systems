@@ -25,7 +25,7 @@
         </div>
       }
       @if (response$ | async; as botResponse) {
-        <div style="white-space: pre-wrap">{{ botResponse }}</div>
+        <markdown [data]="botResponse"></markdown>
       }
     </div>
   </div>
