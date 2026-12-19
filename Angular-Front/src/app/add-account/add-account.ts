@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
-import { form, FormField, min, minLength, required } from '@angular/forms/signals';
+import { form, FormField, min, required } from '@angular/forms/signals';
 import { Account } from '../model/account.model';
 
 interface AddAccountModel {
@@ -26,7 +26,6 @@ export class AddAccount {
   accountForm = form(this.account, (path) => {
     min(path.balance, 1000, { message: 'Balance should be greater than 1000' });
     required(path.type, { message: 'Type is Required' });
-    minLength(path.type, 4, { message: 'Type must have at least 4 characters' });
     min(path.customerId, 1, { message: 'Customer ID must be at least 1' });
   });
 

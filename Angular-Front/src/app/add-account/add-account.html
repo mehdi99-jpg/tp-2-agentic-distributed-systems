@@ -31,11 +31,11 @@
 
         <div class="mb-3">
           <label class="form-label fw-medium">Type:</label>
-          <input
-            class="form-control"
-            [formField]="accountForm.type"
-            placeholder="e.g. SAVING-ACCOUNT or CURRENT-ACCOUNT"
-          />
+          <select class="form-select" [formField]="accountForm.type">
+            <option value="" disabled>Select account type...</option>
+            <option value="SAVING-ACCOUNT">SAVING-ACCOUNT</option>
+            <option value="CURRENT-ACCOUNT">CURRENT-ACCOUNT</option>
+          </select>
           @if (accountForm.type().touched() && accountForm.type().invalid()) {
             <ul class="text-danger small mt-1 mb-0">
               @for (error of accountForm.type().errors(); track error) {
