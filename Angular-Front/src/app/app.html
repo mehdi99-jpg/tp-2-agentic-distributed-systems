@@ -1,11 +1,14 @@
 <nav class="navbar navbar-expand-lg ebank-navbar sticky-top">
   <div class="container">
     <!-- Brand -->
-    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
+    <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" routerLink="/">
       <span class="brand-badge d-inline-flex align-items-center justify-content-center">
         <i class="bi bi-bank2"></i>
       </span>
-      <span class="brand-text">E-Bank <span class="brand-accent">AI</span></span>
+      <span>
+        <span class="brand-text">E-Bank <span class="brand-accent">AI</span></span>
+        <span class="brand-sub">Digital Banking</span>
+      </span>
     </a>
 
     <!-- Mobile hamburger toggle -->
@@ -23,25 +26,25 @@
 
     <!-- Navigation links -->
     <div class="collapse navbar-collapse" id="ebankNavbar">
-      <ul class="navbar-nav mx-auto gap-1 my-2 my-lg-0">
+      <ul class="navbar-nav mx-auto nav-pill-group gap-1 my-2 my-lg-0">
         <li class="nav-item">
           <a
-            class="nav-link ebank-link"
-            routerLink="/customers"
+            class="nav-link ebank-link d-inline-flex align-items-center gap-1"
+            routerLink="/accounts"
             routerLinkActive="active"
           >
-            <i class="bi bi-people me-1"></i>
-            Customers
+            <i class="bi bi-credit-card-2-front"></i>
+            <span>Accounts</span>
           </a>
         </li>
         <li class="nav-item">
           <a
-            class="nav-link ebank-link"
-            routerLink="/accounts"
+            class="nav-link ebank-link d-inline-flex align-items-center gap-1"
+            routerLink="/customers"
             routerLinkActive="active"
           >
-            <i class="bi bi-credit-card-2-front me-1"></i>
-            Accounts
+            <i class="bi bi-people"></i>
+            <span>Customers</span>
           </a>
         </li>
       </ul>
@@ -54,7 +57,7 @@
           routerLinkActive="active"
         >
           <span class="ai-dot"></span>
-          <i class="bi bi-robot"></i>
+          <i class="bi bi-stars"></i>
           <span>AI Assistant</span>
         </a>
       </div>
@@ -62,6 +65,15 @@
   </div>
 </nav>
 
-<main class="container py-4">
-  <router-outlet />
-</main>
+<div class="ebank-shell">
+  <main class="container ebank-main">
+    <router-outlet />
+  </main>
+
+  <footer class="ebank-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span><i class="bi bi-shield-check me-1 text-success"></i>E-Bank AI Microservices Portal</span>
+      <span>Spring Cloud Gateway · MCP · Angular 21</span>
+    </div>
+  </footer>
+</div>

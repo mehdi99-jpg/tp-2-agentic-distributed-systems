@@ -1,75 +1,126 @@
 .ebank-navbar {
-  background-color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-  padding: 0.7rem 0;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 4px 24px -6px rgba(15, 23, 42, 0.07);
+  padding: 0.75rem 0;
 }
 
 .brand-badge {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #0d9488, #2563eb);
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #0f4c81 0%, #0d9488 100%);
   color: #ffffff;
-  font-size: 1.05rem;
-  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+  font-size: 1.08rem;
+  box-shadow: 0 6px 14px -3px rgba(15, 76, 129, 0.35);
 }
 
 .brand-text {
-  font-weight: 700;
-  font-size: 1.15rem;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  font-size: 1.16rem;
+  letter-spacing: -0.025em;
   color: #0f172a;
+  line-height: 1.1;
 }
 
 .brand-accent {
-  color: #0d9488;
+  background: linear-gradient(135deg, #0f4c81, #0d9488);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brand-sub {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  display: block;
+}
+
+.nav-pill-group {
+  background: rgba(241, 245, 249, 0.75);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  padding: 0.25rem;
+  border-radius: 12px;
 }
 
 .ebank-link {
   color: #475569;
-  font-weight: 500;
-  font-size: 0.95rem;
-  padding: 0.45rem 0.95rem !important;
-  border-radius: 8px;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.45rem 1rem !important;
+  border-radius: 9px;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .ebank-link:hover {
-  background-color: #f1f5f9;
   color: #0f172a;
+  background-color: rgba(255, 255, 255, 0.65);
 }
 
 .ebank-link.active {
-  background-color: #eff6ff;
-  color: #1d4ed8;
-  font-weight: 600;
+  background-color: #ffffff;
+  color: #0f4c81;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
 }
 
 .ebank-ai-btn {
-  background: linear-gradient(135deg, #0d9488, #2563eb);
+  background: linear-gradient(135deg, #0f4c81 0%, #0d9488 100%);
   color: #ffffff;
   font-weight: 600;
-  font-size: 0.9rem;
-  padding: 0.48rem 1.05rem;
+  font-size: 0.88rem;
+  padding: 0.52rem 1.15rem;
   border-radius: 999px;
   border: none;
-  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  box-shadow: 0 6px 16px -3px rgba(13, 148, 136, 0.35);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
 }
 
 .ebank-ai-btn:hover,
 .ebank-ai-btn.active {
   color: #ffffff;
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+  box-shadow: 0 10px 22px -4px rgba(15, 76, 129, 0.42);
+  filter: brightness(1.04);
 }
 
 .ai-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #6ee7b7;
-  box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.3);
+  background-color: #5eead4;
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.32);
+  animation: aiPulse 2.2s infinite;
+}
+
+@keyframes aiPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(94, 234, 212, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(94, 234, 212, 0.08);
+  }
+}
+
+.ebank-shell {
+  min-height: calc(100vh - 76px);
+  display: flex;
+  flex-direction: column;
+}
+
+.ebank-main {
+  flex: 1;
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.ebank-footer {
+  padding: 1rem 0 1.4rem;
+  font-size: 0.78rem;
+  color: #64748b;
 }

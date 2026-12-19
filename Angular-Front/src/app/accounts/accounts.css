@@ -1,85 +1,23 @@
-.page-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #0f172a;
-  letter-spacing: -0.02em;
-}
-
-.page-subtitle {
-  font-size: 0.9rem;
-  color: #64748b;
-}
-
-.count-pill {
-  display: inline-flex;
-  align-items: center;
-  background-color: #eff6ff;
-  color: #1d4ed8;
-  font-weight: 600;
-  font-size: 0.85rem;
-  padding: 0.45rem 0.9rem;
-  border-radius: 999px;
-  border: 1px solid #dbeafe;
-}
-
-.accounts-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-  overflow: hidden;
-}
-
-.ebank-table thead th {
-  background-color: #f8fafc;
-  color: #475569;
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.9rem 1.1rem;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.ebank-table tbody td {
-  padding: 0.9rem 1.1rem;
-  border-color: #f1f5f9;
-  font-size: 0.92rem;
-  color: #1e293b;
-}
-
-.ebank-table tbody tr:hover {
-  background-color: #f8fafc;
-}
-
-.id-chip {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.8rem;
-  color: #475569;
-  background-color: #f1f5f9;
-  padding: 0.25rem 0.55rem;
-  border-radius: 6px;
-}
-
 .type-badge {
   display: inline-flex;
   align-items: center;
   font-size: 0.78rem;
-  font-weight: 600;
-  padding: 0.3rem 0.65rem;
+  font-weight: 700;
+  padding: 0.32rem 0.72rem;
   border-radius: 999px;
+  letter-spacing: 0.01em;
 }
 
 .type-saving {
   background-color: #f0fdfa;
   color: #0f766e;
-  border: 1px solid #ccfbf1;
+  border: 1px solid #99f6e4;
 }
 
 .type-current {
   background-color: #eff6ff;
-  color: #1d4ed8;
-  border: 1px solid #dbeafe;
+  color: #0f4c81;
+  border: 1px solid #bfdbfe;
 }
 
 .balance-cell {
@@ -90,34 +28,17 @@
 
 .date-cell {
   color: #64748b;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
 }
 
 .customer-pill {
   display: inline-flex;
   align-items: center;
-  background-color: #f8fafc;
+  background-color: rgba(248, 250, 252, 0.95);
   color: #334155;
   border: 1px solid #e2e8f0;
   font-weight: 600;
   font-size: 0.82rem;
-  padding: 0.25rem 0.65rem;
+  padding: 0.25rem 0.7rem;
   border-radius: 999px;
-}
-
-.error-card {
-  background-color: #fef2f2;
-  border: 1px solid #fecaca;
-  border-radius: 14px;
-  padding: 1.25rem 1.5rem;
-}
-
-.error-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background-color: #fee2e2;
-  color: #dc2626;
-  font-size: 1.1rem;
-  flex-shrink: 0;
 }

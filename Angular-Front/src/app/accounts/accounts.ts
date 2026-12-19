@@ -31,4 +31,16 @@ export class Accounts {
         }),
       ),
     );
+
+  totalBalance(accounts: Account[]): number {
+    return accounts.reduce((sum, acc) => sum + (acc.balance ?? 0), 0);
+  }
+
+  savingCount(accounts: Account[]): number {
+    return accounts.filter((acc) => acc.type === 'SAVING-ACCOUNT').length;
+  }
+
+  distinctCustomers(accounts: Account[]): number {
+    return new Set(accounts.map((acc) => acc.customerId).filter((id) => id != null)).size;
+  }
 }

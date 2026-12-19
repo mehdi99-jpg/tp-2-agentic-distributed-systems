@@ -1,0 +1,40 @@
+.form-card {
+  max-width: 560px;
+}
+
+.form-card-header {
+  padding: 1.35rem 1.5rem;
+  background: rgba(248, 250, 252, 0.78);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.form-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0f4c81 0%, #0d9488 100%);
+  color: #ffffff;
+  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px -3px rgba(15, 76, 129, 0.3);
+}
+
+.form-prefix {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #475569;
+  font-weight: 700;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+.validation-list {
+  list-style: none;
+  padding-left: 0;
+  font-size: 0.82rem;
+  color: #dc2626;
+  font-weight: 500;
+}

@@ -1,33 +1,112 @@
-<div class="p-3">
-  <div class="card shadow-sm border-0">
-    <div class="card-body">
-      <div class="input-group">
+<div class="ebank-page">
+  <div class="ebank-glass-card bot-workspace mx-auto">
+    <!-- Header -->
+    <div class="bot-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <span class="bot-badge">
+          <i class="bi bi-stars"></i>
+        </span>
+        <div>
+          <h4 class="mb-0 fw-bold text-dark">E-Bank AI Assistant</h4>
+          <p class="mb-0 text-muted small">
+            Ask about accounts, customers, balances, or create new records using live MCP tools
+          </p>
+        </div>
+      </div>
+      <span class="status-pill">
+        <span class="status-dot"></span>
+        Streaming · MCP Ready
+      </span>
+    </div>
+
+    <!-- Prompt Input -->
+    <div class="bot-input-section">
+      <div class="prompt-bar d-flex align-items-center gap-2">
+        <i class="bi bi-chat-dots text-muted ms-2"></i>
         <input
           [(ngModel)]="query"
           (keyup.enter)="askAgentStream()"
           type="text"
-          class="form-control"
-          placeholder="Ask the E-Bank AI Assistant..."
+          class="form-control prompt-input shadow-none border-0"
+          placeholder="Ask E-Bank AI anything about your clients or accounts..."
         />
-        <button (click)="askAgentStream()" class="btn btn-primary" type="button">
-          <i class="bi bi-search"></i>
+        <button
+          (click)="askAgentStream()"
+          class="btn btn-ebank-primary d-inline-flex align-items-center gap-2 px-3"
+          type="button"
+          [disabled]="!query.trim() || loadService.isLoading()"
+        >
+          <i class="bi bi-send-fill"></i>
+          <span class="d-none d-sm-inline">Ask</span>
         </button>
+      </div>
+
+      <!-- Quick Suggestions -->
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+        <span class="small text-muted fw-semibold me-1">Try:</span>
+        @for (item of suggestions; track item) {
+          <button
+            type="button"
+            class="suggestion-chip"
+            (click)="useSuggestion(item)"
+            [disabled]="loadService.isLoading()"
+          >
+            {{ item }}
+          </button>
+        }
       </div>
     </div>
 
-    <div class="card-body border-top">
+    <!-- Response Area -->
+    <div class="bot-response-section">
+      @if (lastPrompt) {
+        <div class="user-prompt-banner mb-3">
+          <span class="prompt-tag">You</span>
+          <span class="fw-medium text-dark">{{ lastPrompt }}</span>
+        </div>
+      }
+
       @if (loadService.isLoading()) {
-        <div class="d-flex align-items-center gap-2 text-muted mb-2">
+        <div class="thinking-pill d-inline-flex align-items-center gap-2 mb-3">
           <div class="spinner-border spinner-border-sm text-primary" role="status">
             <span class="visually-hidden">Loading...</span>
           </div>
-          <span>Thinking...</span>
+          <span>Consulting banking services & generating response...</span>
         </div>
       }
+
       @if (response$ | async; as resp) {
-        @if (resp.type === 'Response') {
-          <markdown [data]="resp.content"></markdown>
+        @if (resp.type === 'Response' && resp.content) {
+          <div class="response-surface">
+            <div class="d-flex align-items-center gap-2 mb-2 pb-2 border-bottom">
+              <i class="bi bi-robot text-primary"></i>
+              <span class="small fw-bold text-uppercase tracking-wide text-muted">
+                Assistant Response
+              </span>
+            </div>
+            <div class="ebank-markdown table-responsive">
+              <markdown [data]="resp.content"></markdown>
+            </div>
+          </div>
+        } @else if (resp.type === 'Error') {
+          <div class="ebank-error-card d-flex align-items-start gap-3">
+            <span class="ebank-error-icon d-inline-flex align-items-center justify-content-center">
+              <i class="bi bi-exclamation-triangle-fill"></i>
+            </span>
+            <div>
+              <h6 class="mb-1 fw-bold text-danger">Assistant Request Failed</h6>
+              <p class="mb-0 text-muted small">{{ resp.content }}</p>
+            </div>
+          </div>
         }
+      } @else if (!loadService.isLoading()) {
+        <div class="empty-state text-center py-4">
+          <i class="bi bi-bank2 empty-icon d-block mb-2"></i>
+          <p class="mb-1 fw-semibold text-dark">Ready to help with your banking data</p>
+          <p class="mb-0 text-muted small">
+            Pick a suggested question above or type your own prompt to start.
+          </p>
+        </div>
       }
     </div>
   </div>

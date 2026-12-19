@@ -1,33 +1,83 @@
-<div class="accounts-page">
+<div class="ebank-page">
   @if (loadService.isLoading()) {
-    <div class="accounts-card text-center py-5">
+    <div class="ebank-glass-card text-center py-5">
       <div class="spinner-border text-primary mb-3" role="status">
         <span class="visually-hidden">Loading...</span>
       </div>
-      <p class="text-muted mb-0">Loading bank accounts from E-Bank Gateway...</p>
+      <p class="text-muted mb-0 fw-medium">Loading bank accounts from E-Bank Gateway...</p>
     </div>
   }
+
   @if (accounts$ | async; as state) {
     @if (state.status === RequestStatus.SUCCESS && state.accounts; as accountList) {
-      <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+      <!-- Page Header -->
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
         <div>
-          <h2 class="page-title mb-1">Bank Accounts</h2>
-          <p class="page-subtitle mb-0">Live accounts fetched through Spring Cloud Gateway</p>
+          <h2 class="ebank-page-title mb-1">Bank Accounts</h2>
+          <p class="ebank-page-subtitle mb-0">
+            Real-time portfolio overview through Spring Cloud Gateway
+          </p>
         </div>
         <div class="d-flex align-items-center gap-2">
-          <span class="count-pill">
-            <i class="bi bi-wallet2 me-1"></i>
-            {{ accountList.length }} accounts
+          <span class="ebank-count-pill">
+            <i class="bi bi-wallet2"></i>
+            {{ accountList.length }} Accounts
           </span>
-          <a routerLink="/add-account" class="btn btn-primary btn-sm">
-            <i class="bi bi-plus-lg me-1"></i>New Account
+          <a routerLink="/add-account" class="btn btn-ebank-primary d-inline-flex align-items-center gap-2">
+            <i class="bi bi-plus-lg"></i>
+            <span>New Account</span>
           </a>
         </div>
       </div>
 
-      <div class="accounts-card">
+      <!-- KPI Summary Strip -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+          <div class="ebank-kpi-card">
+            <span class="ebank-kpi-icon blue">
+              <i class="bi bi-cash-stack"></i>
+            </span>
+            <div>
+              <div class="ebank-kpi-label">Total Portfolio</div>
+              <div class="ebank-kpi-value">
+                {{ totalBalance(accountList) | currency: 'USD' : 'symbol' : '1.2-2' }}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="ebank-kpi-card">
+            <span class="ebank-kpi-icon teal">
+              <i class="bi bi-piggy-bank"></i>
+            </span>
+            <div>
+              <div class="ebank-kpi-label">Savings / Current</div>
+              <div class="ebank-kpi-value">
+                {{ savingCount(accountList) }}
+                <span class="text-muted fw-semibold fs-6">
+                  / {{ accountList.length - savingCount(accountList) }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="ebank-kpi-card">
+            <span class="ebank-kpi-icon indigo">
+              <i class="bi bi-people"></i>
+            </span>
+            <div>
+              <div class="ebank-kpi-label">Account Holders</div>
+              <div class="ebank-kpi-value">{{ distinctCustomers(accountList) }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table Card -->
+      <div class="ebank-glass-card">
         <div class="table-responsive">
-          <table class="table table-hover align-middle mb-0 ebank-table">
+          <table class="table table-hover align-middle ebank-table">
             <thead>
               <tr>
                 <th>Account ID</th>
@@ -41,7 +91,7 @@
               @for (acc of accountList; track acc.id) {
                 <tr>
                   <td>
-                    <span class="id-chip" [title]="acc.id">
+                    <span class="ebank-id-chip" [title]="acc.id">
                       {{ acc.id }}
                     </span>
                   </td>
@@ -56,7 +106,7 @@
                         [class.bi-piggy-bank]="acc.type === 'SAVING-ACCOUNT'"
                         [class.bi-credit-card]="acc.type !== 'SAVING-ACCOUNT'"
                       ></i>
-                      {{ acc.type }}
+                      {{ acc.type === 'SAVING-ACCOUNT' ? 'Saving' : 'Current' }}
                     </span>
                   </td>
                   <td class="text-end balance-cell">
@@ -84,12 +134,12 @@
         </div>
       </div>
     } @else if (state.status === RequestStatus.ERROR) {
-      <div class="error-card d-flex align-items-start gap-3">
-        <span class="error-icon d-inline-flex align-items-center justify-content-center">
+      <div class="ebank-error-card d-flex align-items-start gap-3">
+        <span class="ebank-error-icon d-inline-flex align-items-center justify-content-center">
           <i class="bi bi-exclamation-triangle-fill"></i>
         </span>
         <div>
-          <h5 class="mb-1 fw-semibold text-danger">Unable to Load Bank Accounts</h5>
+          <h5 class="mb-1 fw-bold text-danger">Unable to Load Bank Accounts</h5>
           <p class="mb-0 text-muted small">{{ state.errorMessage }}</p>
         </div>
       </div>

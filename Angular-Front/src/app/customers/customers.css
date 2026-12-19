@@ -1,89 +1,26 @@
-.page-title {
-  font-size: 1.5rem;
+.client-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e0f2fe 0%, #ccfbf1 100%);
+  color: #0f4c81;
   font-weight: 700;
-  color: #0f172a;
-  letter-spacing: -0.02em;
-}
-
-.page-subtitle {
-  font-size: 0.9rem;
-  color: #64748b;
-}
-
-.count-pill {
+  font-size: 0.82rem;
   display: inline-flex;
   align-items: center;
-  background-color: #eff6ff;
-  color: #1d4ed8;
-  font-weight: 600;
-  font-size: 0.85rem;
-  padding: 0.45rem 0.9rem;
-  border-radius: 999px;
-  border: 1px solid #dbeafe;
-}
-
-.customers-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-  overflow: hidden;
-}
-
-.ebank-table thead th {
-  background-color: #f8fafc;
-  color: #475569;
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.9rem 1.1rem;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.ebank-table tbody td {
-  padding: 0.9rem 1.1rem;
-  border-color: #f1f5f9;
-  font-size: 0.92rem;
-  color: #1e293b;
-}
-
-.ebank-table tbody tr:hover {
-  background-color: #f8fafc;
-}
-
-.id-chip {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #475569;
-  background-color: #f1f5f9;
-  padding: 0.25rem 0.6rem;
-  border-radius: 6px;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(15, 76, 129, 0.12);
 }
 
 .email-link {
-  color: #2563eb;
+  color: #0f4c81;
+  font-weight: 500;
   text-decoration: none;
+  font-size: 0.9rem;
 }
 
 .email-link:hover {
+  color: #0d9488;
   text-decoration: underline;
-}
-
-.error-card {
-  background-color: #fef2f2;
-  border: 1px solid #fecaca;
-  border-radius: 14px;
-  padding: 1.25rem 1.5rem;
-}
-
-.error-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background-color: #fee2e2;
-  color: #dc2626;
-  font-size: 1.1rem;
-  flex-shrink: 0;
 }

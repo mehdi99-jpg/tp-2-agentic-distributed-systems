@@ -1,46 +1,58 @@
-<div class="p-3">
-  <div class="card shadow-sm border-0 mx-auto" style="max-width: 560px">
-    <div class="card-body p-4">
-      <div class="d-flex justify-content-between align-items-center mb-4">
-        <h4 class="mb-0 fw-semibold">Add Customer</h4>
-        <a routerLink="/customers" class="btn btn-outline-secondary btn-sm">
-          <i class="bi bi-arrow-left me-1"></i>Back
-        </a>
+<div class="ebank-page">
+  <div class="ebank-glass-card form-card mx-auto">
+    <div class="form-card-header d-flex justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <span class="form-icon-badge">
+          <i class="bi bi-person-plus"></i>
+        </span>
+        <div>
+          <h4 class="mb-0 fw-bold text-dark">Register Customer</h4>
+          <p class="mb-0 text-muted small">Onboard a new client into E-Bank</p>
+        </div>
       </div>
+      <a routerLink="/customers" class="btn btn-ebank-ghost d-inline-flex align-items-center gap-1">
+        <i class="bi bi-arrow-left"></i>
+        <span>Back</span>
+      </a>
+    </div>
 
+    <div class="p-4">
       @if (errorMessage()) {
-        <div class="alert alert-danger">{{ errorMessage() }}</div>
+        <div class="alert alert-danger d-flex align-items-center gap-2 rounded-3 mb-4">
+          <i class="bi bi-exclamation-circle-fill"></i>
+          <span>{{ errorMessage() }}</span>
+        </div>
       }
 
-      <form class="mb-3" (submit)="onSubmit($event)">
+      <form (submit)="onSubmit($event)">
         <div class="mb-3">
-          <label class="form-label fw-medium">Name:</label>
+          <label class="form-label ebank-form-label">Full Name</label>
           <input
-            class="form-control"
+            class="form-control ebank-form-control"
             [formField]="customerForm.name"
             placeholder="e.g. Youssef Bennani"
           />
           @if (customerForm.name().touched() && customerForm.name().invalid()) {
-            <ul class="text-danger small mt-1 mb-0">
+            <ul class="validation-list mt-1 mb-0">
               @for (error of customerForm.name().errors(); track error) {
-                <li>{{ error.message }}</li>
+                <li><i class="bi bi-exclamation-circle me-1"></i>{{ error.message }}</li>
               }
             </ul>
           }
         </div>
 
         <div class="mb-4">
-          <label class="form-label fw-medium">Email:</label>
+          <label class="form-label ebank-form-label">Email Address</label>
           <input
-            class="form-control"
+            class="form-control ebank-form-control"
             [formField]="customerForm.email"
             type="email"
             placeholder="e.g. youssef.bennani@ebank.ma"
           />
           @if (customerForm.email().touched() && customerForm.email().invalid()) {
-            <ul class="text-danger small mt-1 mb-0">
+            <ul class="validation-list mt-1 mb-0">
               @for (error of customerForm.email().errors(); track error) {
-                <li>{{ error.message }}</li>
+                <li><i class="bi bi-exclamation-circle me-1"></i>{{ error.message }}</li>
               }
             </ul>
           }
@@ -48,10 +60,11 @@
 
         <button
           type="submit"
-          class="btn btn-primary w-100"
+          class="btn btn-ebank-primary w-100 py-2 d-inline-flex align-items-center justify-content-center gap-2"
           [disabled]="customerForm().invalid()"
         >
-          <i class="bi bi-person-plus me-1"></i>Save Customer
+          <i class="bi bi-check2-circle"></i>
+          <span>Save Customer</span>
         </button>
       </form>
     </div>

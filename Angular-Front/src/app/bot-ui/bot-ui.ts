@@ -7,12 +7,12 @@ import {
   HttpEventType,
   HttpParams,
 } from '@angular/common/http';
-import { map, Observable } from 'rxjs';
+import { catchError, map, Observable, of } from 'rxjs';
 import { MarkdownComponent } from 'ngx-markdown';
 import { LoadingService } from '../services/loading';
 
 export interface BotStreamEvent {
-  type: 'Sent' | 'Response' | 'Other';
+  type: 'Sent' | 'Response' | 'Error' | 'Other';
   content?: string;
   data?: unknown;
 }
@@ -25,24 +25,46 @@ export interface BotStreamEvent {
 })
 export class BotUi {
   query = '';
+  lastPrompt = '';
   private http = inject(HttpClient);
   public loadService = inject(LoadingService);
   response$?: Observable<BotStreamEvent>;
 
+  readonly suggestions: string[] = [
+    'List all bank accounts and their balances',
+    'Show all registered customers',
+    'Give me all details for customer with ID 1',
+  ];
+
+  useSuggestion(prompt: string) {
+    this.query = prompt;
+    this.askAgentStream();
+  }
+
   askAgent() {
     if (!this.query.trim()) return;
-    const params = new HttpParams().set('query', this.query);
+    this.lastPrompt = this.query.trim();
+    const params = new HttpParams().set('query', this.lastPrompt);
     this.response$ = this.http
       .get('http://localhost:9999/EBANK-BOT/chat', {
         params,
         responseType: 'text',
       })
-      .pipe(map((content): BotStreamEvent => ({ type: 'Response', content })));
+      .pipe(
+        map((content): BotStreamEvent => ({ type: 'Response', content })),
+        catchError((err) =>
+          of<BotStreamEvent>({
+            type: 'Error',
+            content: err?.message || 'Unable to reach E-Bank AI Assistant.',
+          }),
+        ),
+      );
   }
 
   askAgentStream() {
     if (!this.query.trim()) return;
-    const params = new HttpParams().set('query', this.query);
+    this.lastPrompt = this.query.trim();
+    const params = new HttpParams().set('query', this.lastPrompt);
     this.response$ = this.http
       .get('http://localhost:9999/EBANK-BOT/chatStream', {
         params,
@@ -66,6 +88,14 @@ export class BotUi {
               return { type: 'Other', data: event };
           }
         }),
+        catchError((err) =>
+          of<BotStreamEvent>({
+            type: 'Error',
+            content:
+              err?.message ||
+              'Unable to reach E-Bank AI Assistant. Make sure ebank-bot and Ollama are running.',
+          }),
+        ),
       );
   }
 }

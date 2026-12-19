@@ -1,50 +1,60 @@
-<div class="customers-page">
+<div class="ebank-page">
   @if (loadService.isLoading()) {
-    <div class="customers-card text-center py-5">
+    <div class="ebank-glass-card text-center py-5">
       <div class="spinner-border text-primary mb-3" role="status">
         <span class="visually-hidden">Loading...</span>
       </div>
-      <p class="text-muted mb-0">Loading customers from E-Bank Gateway...</p>
+      <p class="text-muted mb-0 fw-medium">Loading customers from E-Bank Gateway...</p>
     </div>
   }
+
   @if (customers$ | async; as state) {
     @if (state.status === RequestStatus.SUCCESS && state.customers; as customerList) {
-      <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
         <div>
-          <h2 class="page-title mb-1">Customers</h2>
-          <p class="page-subtitle mb-0">Live customers fetched through Spring Cloud Gateway</p>
+          <h2 class="ebank-page-title mb-1">Customers</h2>
+          <p class="ebank-page-subtitle mb-0">
+            Client directory synced live through Spring Cloud Gateway
+          </p>
         </div>
         <div class="d-flex align-items-center gap-2">
-          <span class="count-pill">
-            <i class="bi bi-people me-1"></i>
-            {{ customerList.length }} customers
+          <span class="ebank-count-pill">
+            <i class="bi bi-people"></i>
+            {{ customerList.length }} Clients
           </span>
-          <a routerLink="/add-customer" class="btn btn-primary btn-sm">
-            <i class="bi bi-person-plus me-1"></i>New Customer
+          <a routerLink="/add-customer" class="btn btn-ebank-primary d-inline-flex align-items-center gap-2">
+            <i class="bi bi-person-plus"></i>
+            <span>New Customer</span>
           </a>
         </div>
       </div>
 
-      <div class="customers-card">
+      <div class="ebank-glass-card">
         <div class="table-responsive">
-          <table class="table table-hover align-middle mb-0 ebank-table">
+          <table class="table table-hover align-middle ebank-table">
             <thead>
               <tr>
                 <th>Customer ID</th>
-                <th>Name</th>
-                <th>Email</th>
+                <th>Client</th>
+                <th>Email Address</th>
               </tr>
             </thead>
             <tbody>
               @for (c of customerList; track c.id) {
                 <tr>
                   <td>
-                    <span class="id-chip">#{{ c.id }}</span>
+                    <span class="ebank-id-chip">#{{ c.id }}</span>
                   </td>
-                  <td class="fw-semibold">{{ c.name }}</td>
                   <td>
-                    <a class="email-link" [href]="'mailto:' + c.email">
-                      <i class="bi bi-envelope me-1"></i>{{ c.email }}
+                    <div class="d-flex align-items-center gap-3">
+                      <span class="client-avatar">{{ initials(c.name) }}</span>
+                      <span class="fw-semibold text-dark">{{ c.name }}</span>
+                    </div>
+                  </td>
+                  <td>
+                    <a class="email-link d-inline-flex align-items-center gap-2" [href]="'mailto:' + c.email">
+                      <i class="bi bi-envelope"></i>
+                      <span>{{ c.email }}</span>
                     </a>
                   </td>
                 </tr>
@@ -61,12 +71,12 @@
         </div>
       </div>
     } @else if (state.status === RequestStatus.ERROR) {
-      <div class="error-card d-flex align-items-start gap-3">
-        <span class="error-icon d-inline-flex align-items-center justify-content-center">
+      <div class="ebank-error-card d-flex align-items-start gap-3">
+        <span class="ebank-error-icon d-inline-flex align-items-center justify-content-center">
           <i class="bi bi-exclamation-triangle-fill"></i>
         </span>
         <div>
-          <h5 class="mb-1 fw-semibold text-danger">Unable to Load Customers</h5>
+          <h5 class="mb-1 fw-bold text-danger">Unable to Load Customers</h5>
           <p class="mb-0 text-muted small">{{ state.errorMessage }}</p>
         </div>
       </div>
