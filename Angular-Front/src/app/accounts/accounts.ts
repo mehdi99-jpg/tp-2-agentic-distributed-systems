@@ -3,6 +3,7 @@ import { AsyncPipe, CurrencyPipe, DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { catchError, map, Observable, of } from 'rxjs';
 import { Account, AccountListState, RequestStatus } from '../model/account.model';
+import { LoadingService } from '../services/loading';
 
 @Component({
   selector: 'app-accounts',
@@ -12,6 +13,7 @@ import { Account, AccountListState, RequestStatus } from '../model/account.model
 })
 export class Accounts {
   private http = inject(HttpClient);
+  public loadService = inject(LoadingService);
   protected readonly RequestStatus = RequestStatus;
 
   accounts$: Observable<AccountListState> = this.http
