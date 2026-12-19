@@ -1,13 +1,14 @@
 import { Component, inject } from '@angular/core';
 import { AsyncPipe, CurrencyPipe, DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { RouterLink } from '@angular/router';
 import { catchError, map, Observable, of } from 'rxjs';
 import { Account, AccountListState, RequestStatus } from '../model/account.model';
 import { LoadingService } from '../services/loading';
 
 @Component({
   selector: 'app-accounts',
-  imports: [AsyncPipe, CurrencyPipe, DatePipe],
+  imports: [AsyncPipe, CurrencyPipe, DatePipe, RouterLink],
   templateUrl: './accounts.html',
   styleUrl: './accounts.css',
 })

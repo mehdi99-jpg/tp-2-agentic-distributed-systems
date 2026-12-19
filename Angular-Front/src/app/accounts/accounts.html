@@ -14,10 +14,15 @@
           <h2 class="page-title mb-1">Bank Accounts</h2>
           <p class="page-subtitle mb-0">Live accounts fetched through Spring Cloud Gateway</p>
         </div>
-        <span class="count-pill">
-          <i class="bi bi-wallet2 me-1"></i>
-          {{ accountList.length }} accounts
-        </span>
+        <div class="d-flex align-items-center gap-2">
+          <span class="count-pill">
+            <i class="bi bi-wallet2 me-1"></i>
+            {{ accountList.length }} accounts
+          </span>
+          <a routerLink="/add-account" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-lg me-1"></i>New Account
+          </a>
+        </div>
       </div>
 
       <div class="accounts-card">
