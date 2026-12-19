@@ -1,0 +1,70 @@
+<div class="customers-page">
+  @if (loadService.isLoading()) {
+    <div class="customers-card text-center py-5">
+      <div class="spinner-border text-primary mb-3" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="text-muted mb-0">Loading customers from E-Bank Gateway...</p>
+    </div>
+  }
+  @if (customers$ | async; as state) {
+    @if (state.status === RequestStatus.SUCCESS && state.customers; as customerList) {
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+        <div>
+          <h2 class="page-title mb-1">Customers</h2>
+          <p class="page-subtitle mb-0">Live customers fetched through Spring Cloud Gateway</p>
+        </div>
+        <span class="count-pill">
+          <i class="bi bi-people me-1"></i>
+          {{ customerList.length }} customers
+        </span>
+      </div>
+
+      <div class="customers-card">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 ebank-table">
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>Name</th>
+                <th>Email</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of customerList; track c.id) {
+                <tr>
+                  <td>
+                    <span class="id-chip">#{{ c.id }}</span>
+                  </td>
+                  <td class="fw-semibold">{{ c.name }}</td>
+                  <td>
+                    <a class="email-link" [href]="'mailto:' + c.email">
+                      <i class="bi bi-envelope me-1"></i>{{ c.email }}
+                    </a>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="3" class="text-center py-5 text-muted">
+                    <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                    No customers found.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    } @else if (state.status === RequestStatus.ERROR) {
+      <div class="error-card d-flex align-items-start gap-3">
+        <span class="error-icon d-inline-flex align-items-center justify-content-center">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+        </span>
+        <div>
+          <h5 class="mb-1 fw-semibold text-danger">Unable to Load Customers</h5>
+          <p class="mb-0 text-muted small">{{ state.errorMessage }}</p>
+        </div>
+      </div>
+    }
+  }
+</div>
