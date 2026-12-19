@@ -6,6 +6,7 @@ import org.springframework.ai.session.SessionService;
 import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
 
 @Service
 public class EbankAIAgent {
@@ -53,6 +54,28 @@ public class EbankAIAgent {
         return chatClient.prompt(prompt)
                 .advisors(SessionAdvisors.session(sessionId))
                 .call()
+                .content();
+    }
+
+    public Flux<String> chatStream(String query) {
+        return chatStream(query, "default");
+    }
+
+    public Flux<String> chatStream(String query, String sessionId) {
+        return chatClient.prompt(query)
+                .advisors(SessionAdvisors.session(sessionId))
+                .stream()
+                .content();
+    }
+
+    public Flux<String> chatStream(Prompt prompt) {
+        return chatStream(prompt, "default");
+    }
+
+    public Flux<String> chatStream(Prompt prompt, String sessionId) {
+        return chatClient.prompt(prompt)
+                .advisors(SessionAdvisors.session(sessionId))
+                .stream()
                 .content();
     }
 }
