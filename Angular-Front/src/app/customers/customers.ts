@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { RouterLink } from '@angular/router';
 import { catchError, map, Observable, of } from 'rxjs';
 import { RequestStatus } from '../model/account.model';
 import { Customer, CustomerListState } from '../model/customer.model';
@@ -8,7 +9,7 @@ import { LoadingService } from '../services/loading';
 
 @Component({
   selector: 'app-customers',
-  imports: [AsyncPipe],
+  imports: [AsyncPipe, RouterLink],
   templateUrl: './customers.html',
   styleUrl: './customers.css',
 })

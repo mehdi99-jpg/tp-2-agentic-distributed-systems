@@ -14,10 +14,15 @@
           <h2 class="page-title mb-1">Customers</h2>
           <p class="page-subtitle mb-0">Live customers fetched through Spring Cloud Gateway</p>
         </div>
-        <span class="count-pill">
-          <i class="bi bi-people me-1"></i>
-          {{ customerList.length }} customers
-        </span>
+        <div class="d-flex align-items-center gap-2">
+          <span class="count-pill">
+            <i class="bi bi-people me-1"></i>
+            {{ customerList.length }} customers
+          </span>
+          <a routerLink="/add-customer" class="btn btn-primary btn-sm">
+            <i class="bi bi-person-plus me-1"></i>New Customer
+          </a>
+        </div>
       </div>
 
       <div class="customers-card">

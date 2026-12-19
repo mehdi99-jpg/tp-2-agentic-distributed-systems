@@ -46,12 +46,13 @@
         </div>
 
         <div class="mb-4">
-          <label class="form-label fw-medium">Customer ID:</label>
-          <input
-            class="form-control"
-            [formField]="accountForm.customerId"
-            type="number"
-          />
+          <label class="form-label fw-medium">Customer:</label>
+          <select class="form-select" [formField]="accountForm.customerId">
+            <option value="" disabled>Select customer...</option>
+            @for (c of customers$ | async; track c.id) {
+              <option [value]="c.id">#{{ c.id }} — {{ c.name }} ({{ c.email }})</option>
+            }
+          </select>
           @if (accountForm.customerId().touched() && accountForm.customerId().invalid()) {
             <ul class="text-danger small mt-1 mb-0">
               @for (error of accountForm.customerId().errors(); track error) {

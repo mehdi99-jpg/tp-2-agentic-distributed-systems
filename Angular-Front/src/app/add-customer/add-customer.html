@@ -1,0 +1,59 @@
+<div class="p-3">
+  <div class="card shadow-sm border-0 mx-auto" style="max-width: 560px">
+    <div class="card-body p-4">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="mb-0 fw-semibold">Add Customer</h4>
+        <a routerLink="/customers" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-arrow-left me-1"></i>Back
+        </a>
+      </div>
+
+      @if (errorMessage()) {
+        <div class="alert alert-danger">{{ errorMessage() }}</div>
+      }
+
+      <form class="mb-3" (submit)="onSubmit($event)">
+        <div class="mb-3">
+          <label class="form-label fw-medium">Name:</label>
+          <input
+            class="form-control"
+            [formField]="customerForm.name"
+            placeholder="e.g. Youssef Bennani"
+          />
+          @if (customerForm.name().touched() && customerForm.name().invalid()) {
+            <ul class="text-danger small mt-1 mb-0">
+              @for (error of customerForm.name().errors(); track error) {
+                <li>{{ error.message }}</li>
+              }
+            </ul>
+          }
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-medium">Email:</label>
+          <input
+            class="form-control"
+            [formField]="customerForm.email"
+            type="email"
+            placeholder="e.g. youssef.bennani@ebank.ma"
+          />
+          @if (customerForm.email().touched() && customerForm.email().invalid()) {
+            <ul class="text-danger small mt-1 mb-0">
+              @for (error of customerForm.email().errors(); track error) {
+                <li>{{ error.message }}</li>
+              }
+            </ul>
+          }
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary w-100"
+          [disabled]="customerForm().invalid()"
+        >
+          <i class="bi bi-person-plus me-1"></i>Save Customer
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
