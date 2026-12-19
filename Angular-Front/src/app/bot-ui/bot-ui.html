@@ -4,12 +4,12 @@
       <div class="input-group">
         <input
           [(ngModel)]="query"
-          (keyup.enter)="askAgent()"
+          (keyup.enter)="askAgentStream()"
           type="text"
           class="form-control"
           placeholder="Ask the E-Bank AI Assistant..."
         />
-        <button (click)="askAgent()" class="btn btn-primary" type="button">
+        <button (click)="askAgentStream()" class="btn btn-primary" type="button">
           <i class="bi bi-search"></i>
         </button>
       </div>
@@ -17,15 +17,17 @@
 
     <div class="card-body border-top">
       @if (loadService.isLoading()) {
-        <div class="d-flex align-items-center gap-2 text-muted">
+        <div class="d-flex align-items-center gap-2 text-muted mb-2">
           <div class="spinner-border spinner-border-sm text-primary" role="status">
             <span class="visually-hidden">Loading...</span>
           </div>
           <span>Thinking...</span>
         </div>
       }
-      @if (response$ | async; as botResponse) {
-        <markdown [data]="botResponse"></markdown>
+      @if (response$ | async; as resp) {
+        @if (resp.type === 'Response') {
+          <markdown [data]="resp.content"></markdown>
+        }
       }
     </div>
   </div>
